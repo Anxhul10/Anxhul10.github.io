@@ -8,7 +8,9 @@
   const out = document.getElementById("view-count");
   if (!badge || !out) return;
 
-  fetch("https://anxhul10.goatcounter.com/counter/TOTAL.json")
+  // Count for the homepage ("/"). GoatCounter's TOTAL endpoint lags behind,
+  // and this is a one-page site, so "/" holds every visit.
+  fetch("https://anxhul10.goatcounter.com/counter/" + encodeURIComponent("/") + ".json")
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((data) => {
       if (!data || data.count == null) return;
