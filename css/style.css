@@ -152,18 +152,6 @@ code {
   border-color: #fff;
 }
 
-.socials.dark a {
-  color: var(--text);
-  border-color: #cbd5e1;
-  background: #fff;
-}
-
-.socials.dark a:hover {
-  background: var(--navy);
-  color: #fff;
-  border-color: var(--navy);
-}
-
 /* monochrome icons from SVG files, coloured with currentColor */
 .ico {
   display: inline-block;
@@ -182,6 +170,10 @@ code {
 .ico-codeforces { --icon: url("../img/icons/codeforces.svg"); }
 .ico-leetcode { --icon: url("../img/icons/leetcode.svg"); }
 .ico-codechef { --icon: url("../img/icons/codechef.svg"); }
+.ico-mail { --icon: url("../img/icons/gmail.svg"); }
+.ico-gsoc { --icon: url("../img/icons/googlesummerofcode.svg"); }
+.ico-kubernetes { --icon: url("../img/icons/kubernetes.svg"); }
+.ico-vlc { --icon: url("../img/icons/vlcmediaplayer.svg"); }
 
 /* scroll hint */
 .scroll-hint {
@@ -328,7 +320,7 @@ code {
 .timeline {
   list-style: none;
   position: relative;
-  padding-left: 2rem;
+  padding-left: 2.75rem;
 }
 
 .timeline::before {
@@ -353,13 +345,44 @@ code {
 .timeline li::before {
   content: "";
   position: absolute;
-  left: calc(-2rem + 1px);
-  top: 1.5rem;
+  left: calc(-2.75rem + 1px);
+  top: 1.6rem;
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: var(--c);
   box-shadow: 0 0 0 4px var(--bg);
+}
+
+/* org logo badge inside the card */
+.timeline .logo {
+  float: left;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 1rem 0.5rem 0;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: var(--brand, var(--c));
+}
+
+.timeline .logo .ico {
+  width: 28px;
+  height: 28px;
+}
+
+.timeline .logo img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.timeline li::after {
+  content: "";
+  display: block;
+  clear: both;
 }
 
 .timeline h3 {
@@ -484,7 +507,6 @@ code {
 .cat-desktop { --c: var(--c4); }
 .cat-ai { --c: var(--c5); }
 .cat-linux { --c: var(--c2); }
-.cat-prototype { --c: var(--muted); }
 
 .project .cat {
   font-size: 0.72rem;
@@ -550,26 +572,22 @@ code {
 }
 
 /* ---------- Footer ---------- */
-.footer .band {
-  border-top: 1px solid #e2e8f0;
-  padding: 2.5rem 0 0;
-  border-bottom: 0;
-}
-
-.footer-inner {
+.footer {
   background: #fff;
-  max-width: none;
-  padding-top: 1rem;
-  padding-bottom: 2.5rem;
+  border-top: 1px solid #e2e8f0;
+  padding: 2rem 1.5rem;
   text-align: center;
 }
 
 .to-top {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-size: 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--muted);
   text-decoration: none;
+}
+
+.to-top:hover {
+  color: var(--text);
 }
 
 .copy {
