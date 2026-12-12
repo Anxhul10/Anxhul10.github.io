@@ -31,17 +31,23 @@
 
     <div class="hero-content">
       <img class="avatar" src="https://github.com/Anxhul10.png" alt="Anshul Ekka" width="140" height="140" />
-      <p class="eyebrow">Hi there :-), I'm</p>
+      <p class="eyebrow">Software Engineer · Open Source Contributor</p>
       <h1 class="title">Anshul Ekka</h1>
       <p class="subtitle">
-        Software developer &amp; open-source contributor ·
-        GSoC 2025 @ Rocket.Chat · CS @ BIT Mesra
+        Building developer tools, CI infrastructure and software applications.
       </p>
 
+      <div class="hero-actions" aria-label="Primary actions">
+        <a class="button button-primary" href="https://drive.google.com/file/d/1HvqK-2WBiI_dBYmIkJyhKzLAmhGIxhtD/view?usp=sharing">View Resume <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href="#projects">Explore Projects <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <p class="hero-proof">GSoC 2025 @ Rocket.Chat <span aria-hidden="true">·</span> Kubernetes contributor</p>
+
       <nav class="socials" aria-label="Social profiles">
-        <a href="https://github.com/Anxhul10" target="_blank" rel="noopener" title="GitHub"><i class="ico ico-github"></i></a>
-        <a href="mailto:anxhul10@gmail.com" title="anxhul10@gmail.com"><i class="ico ico-mail"></i></a>
-        <a href="https://gitlab.com/Anxhul10" target="_blank" rel="noopener" title="GitLab"><i class="ico ico-gitlab"></i></a>
+        <a href="https://github.com/Anxhul10" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="ico ico-github"></i></a>
+        <a href="mailto:anxhul10@gmail.com" title="Email" aria-label="Email"><i class="ico ico-mail"></i></a>
+        <a href="https://gitlab.com/Anxhul10" target="_blank" rel="noopener" title="GitLab" aria-label="GitLab"><i class="ico ico-gitlab"></i></a>
         <a href="https://www.linkedin.com/in/anxhul10/" target="_blank" rel="noopener" title="LinkedIn"><i class="ico ico-linkedin"></i></a>
         <a href="https://x.com/Anxhul10x" target="_blank" rel="noopener" title="X (Twitter)"><i class="ico ico-x"></i></a>
         <a href="https://www.youtube.com/@Anxhul10" target="_blank" rel="noopener" title="YouTube"><i class="ico ico-youtube"></i></a>
@@ -64,49 +70,22 @@
     <div class="container narrow">
       <h2>About Me</h2>
       <p>
-        I like building the tools that make other developers faster: smarter CI pipelines,
-        test infrastructure that only runs what a change affects, and automation for maintainer workflows.
-        Outside of tooling I build native Android apps, local-first desktop apps and AI-assisted
-        applications, and I enjoy digging into large established codebases like Kubernetes and VLC
-        to fix what's broken. When I'm not shipping, I'm solving problems on Codeforces and LeetCode.
+        I'm a Computer Science undergraduate at BIT Mesra and a software engineer interested in
+        developer tooling, infrastructure and open-source software.
+      </p>
+      <p>
+        I was a Google Summer of Code 2025 contributor at Rocket.Chat, where I worked on visual
+        regression testing infrastructure. I also contribute to projects in the Kubernetes ecosystem
+        and other established open-source codebases.
+      </p>
+      <p>
+        Outside open source, I build developer tools, Android applications and software that solves
+        practical engineering problems.
       </p>
     </div>
   </section>
 
   <main>
-    <!-- ============ SKILLS ============ -->
-    <section id="skills" class="section">
-      <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <div class="skills">
-          <div class="skill-group">
-            <h3>Languages</h3>
-            <ul class="tags"><li>C</li><li>C++</li><li>Java</li><li>Python</li><li>Go</li><li>Kotlin</li><li>JavaScript</li><li>TypeScript</li><li>Rust</li><li>Bash</li><li>SQL</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Frontend</h3>
-            <ul class="tags"><li>React</li><li>Next.js</li><li>HTML/CSS</li><li>Monaco Editor</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Backend</h3>
-            <ul class="tags"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>REST APIs</li><li>Socket.IO</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Android</h3>
-            <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Android SDK</li><li>WebView &amp; JS bridges</li><li>Room</li><li>AlarmManager</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Data</h3>
-            <ul class="tags"><li>PostgreSQL</li><li>SQLite</li><li>DuckDB</li><li>Supabase</li><li>pandas</li><li>NumPy</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Tooling &amp; Infra</h3>
-            <ul class="tags"><li>Git</li><li>GitHub Actions</li><li>GitHub Apps</li><li>Docker</li><li>Storybook</li><li>Loki</li><li>Tauri 2</li><li>Vite</li></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ EXPERIENCE ============ -->
     <section id="experience" class="section">
       <div class="container">
@@ -121,7 +100,7 @@
               Storybook 9 and Docker-based Chrome. Added a root-level <code>yarn fuselageSnap</code> workflow
               and dependency-aware selection of affected stories, which cut a full visual test run from
               about 50 minutes to about 10.
-              <a href="https://summerofcode.withgoogle.com/archive/2025/organizations/rocketchat" target="_blank" rel="noopener">GSoC archive ↗</a>
+              <span class="links"><a href="https://summerofcode.withgoogle.com/archive/2025/organizations/rocketchat" target="_blank" rel="noopener">GSoC archive ↗</a><a href="https://github.com/RocketChat/fuselage/pulls?q=is%3Apr+author%3AAnxhul10" target="_blank" rel="noopener">Relevant PRs ↗</a></span>
             </p>
           </li>
           <li class="color-2">
@@ -163,7 +142,7 @@
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section">
       <div class="container">
-        <h2 class="section-title">Projects</h2>
+        <h2 class="section-title">Featured Projects</h2>
         <div class="filters" role="toolbar" aria-label="Filter projects">
           <button class="filter active" data-filter="featured" aria-pressed="true">Featured</button>
           <button class="filter" data-filter="all" aria-pressed="false">All</button>
@@ -287,6 +266,21 @@
       </div>
     </section>
 
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section section-compact">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills">
+          <div class="skill-group"><h3>Languages</h3><ul class="tags"><li>Go</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Kotlin</li><li>C/C++</li></ul></div>
+          <div class="skill-group"><h3>Backend</h3><ul class="tags"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>REST APIs</li></ul></div>
+          <div class="skill-group"><h3>Frontend</h3><ul class="tags"><li>React</li><li>Next.js</li><li>HTML/CSS</li></ul></div>
+          <div class="skill-group"><h3>Infrastructure &amp; Tooling</h3><ul class="tags"><li>Docker</li><li>GitHub Actions</li><li>Git</li><li>Linux</li><li>Storybook</li><li>Loki</li></ul></div>
+          <div class="skill-group"><h3>Databases</h3><ul class="tags"><li>PostgreSQL</li><li>SQLite</li><li>DuckDB</li></ul></div>
+          <div class="skill-group"><h3>Android</h3><ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Android SDK</li><li>WebView</li></ul></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ COMPETITIVE PROGRAMMING ============ -->
     <section id="cp" class="section">
       <div class="container">
@@ -310,7 +304,14 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="footer">
+  <footer class="footer" id="contact">
+    <div class="container footer-content">
+      <div>
+        <p class="footer-kicker">Have a project or opportunity in mind?</p>
+        <a class="footer-email" href="mailto:anxhul10@gmail.com">anxhul10@gmail.com</a>
+      </div>
+      <div class="footer-links"><a href="https://github.com/Anxhul10" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/anxhul10/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:anxhul10@gmail.com">Email</a><a href="https://gitlab.com/Anxhul10" target="_blank" rel="noopener">GitLab</a></div>
+    </div>
     <a class="to-top" href="#" aria-label="Back to top">↑ Back to top</a>
     <p class="copy">© <span id="year"></span> Anshul Ekka</p>
   </footer>
