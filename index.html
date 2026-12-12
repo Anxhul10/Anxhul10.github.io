@@ -81,7 +81,7 @@
         <div class="skills">
           <div class="skill-group">
             <h3>Languages</h3>
-            <ul class="tags"><li>C++</li><li>Java</li><li>Python</li><li>Go</li><li>Kotlin</li><li>JavaScript</li><li>TypeScript</li><li>Rust</li><li>Bash</li><li>SQL</li></ul>
+            <ul class="tags"><li>C</li><li>C++</li><li>Java</li><li>Python</li><li>Go</li><li>Kotlin</li><li>JavaScript</li><li>TypeScript</li><li>Rust</li><li>Bash</li><li>SQL</li></ul>
           </div>
           <div class="skill-group">
             <h3>Frontend</h3>
@@ -177,13 +177,13 @@
 
         <div class="projects">
           <!-- Android -->
-          <a class="project cat-android" data-tags="featured android" href="https://github.com/Anxhul10/contest-notifier-apk" target="_blank" rel="noopener">
+          <a class="project cat-android" data-tags="featured android" data-rank="4" href="https://github.com/Anxhul10/contest-notifier-apk" target="_blank" rel="noopener">
             <span class="cat">Android</span>
             <h3>Contest Notifier</h3>
             <p>Android app that collects Codeforces, CodeChef and LeetCode contests, with caching, countdowns and scheduled notifications.</p>
             <small>Kotlin · Jetpack Compose · Room · AlarmManager · Node.js · Express</small>
           </a>
-          <a class="project cat-android" data-tags="featured android web" href="https://github.com/Anxhul10/calidraw-apk" target="_blank" rel="noopener">
+          <a class="project cat-android" data-tags="featured android web" data-rank="5" href="https://github.com/Anxhul10/calidraw-apk" target="_blank" rel="noopener">
             <span class="cat">Android</span>
             <h3>Calidraw Android</h3>
             <p>Unofficial Android app around the Excalidraw editor: native layer, bundled WebView editor and a collaboration server.</p>
@@ -191,17 +191,23 @@
           </a>
 
           <!-- Developer tools -->
-          <a class="project cat-devtools" data-tags="featured devtools" href="https://github.com/Anxhul10/OdinSnap" target="_blank" rel="noopener">
+          <a class="project cat-devtools" data-tags="featured devtools" data-rank="1" href="https://github.com/Anxhul10/OdinSnap" target="_blank" rel="noopener">
             <span class="cat">Developer Tool</span>
             <h3>OdinSnap <em>1,000+ downloads</em></h3>
             <p>Visual regression utility that reads Git changes to find affected components and runs only their Storybook tests through Loki.</p>
             <small>Node.js · Storybook · Loki · Docker · Git</small>
           </a>
-          <a class="project cat-devtools" data-tags="featured devtools" href="https://github.com/Anxhul10/dag-rs" target="_blank" rel="noopener">
+          <a class="project cat-devtools" data-tags="featured devtools" data-rank="2" href="https://github.com/Anxhul10/dag-rs" target="_blank" rel="noopener">
             <span class="cat">Developer Tool</span>
             <h3>dag-rs <em>1,500+ downloads</em></h3>
             <p>npm CLI that builds a dependency graph of workspace packages to find what a change affects in a monorepo.</p>
             <small>JavaScript · Node.js · npm</small>
+          </a>
+          <a class="project cat-devtools" data-tags="featured devtools web" data-rank="3" href="https://github.com/Anxhul10/gsoc-leaderboard" target="_blank" rel="noopener">
+            <span class="cat">Developer Tool · Open-Source Analytics</span>
+            <h3>GSoC Leaderboard <em>Live</em></h3>
+            <p>Helps GSoC applicants compare organizations by PR, merged-PR and issue activity, with contributor rankings. A Node.js pipeline pulls data from the GitHub and GitLab (VideoLAN) APIs with pagination, rate-limit handling and backoff; GitHub Actions builds and deploys the static site.</p>
+            <small>TypeScript · Next.js · Node.js · GitHub &amp; GitLab APIs · GitHub Actions</small>
           </a>
           <a class="project cat-devtools" data-tags="devtools web" href="https://github.com/Anxhul10/github-root-commit" target="_blank" rel="noopener">
             <span class="cat">Browser Extension</span>
@@ -214,6 +220,12 @@
             <h3>AutoMod Visualiz</h3>
             <p>Visualizes, debugs and simulates Reddit AutoModerator YAML rules as interactive graphs.</p>
             <small>TypeScript · React · React Flow · Devvit · Hono · Zustand · Monaco</small>
+          </a>
+          <a class="project cat-devtools" data-tags="devtools" href="https://github.com/Anxhul10/Github-User-Activity-CLI" target="_blank" rel="noopener">
+            <span class="cat">CLI Tool</span>
+            <h3>GitHub User Activity CLI</h3>
+            <p>Go command-line app that fetches a user's recent public GitHub activity and prints readable summaries of pushes, new repos, pull requests, stars and forks.</p>
+            <small>Go · Cobra · GitHub REST API</small>
           </a>
 
           <a class="project cat-devtools" data-tags="devtools" href="https://github.com/Anxhul10/hiero-workflow-orchestrator" target="_blank" rel="noopener">
@@ -236,15 +248,21 @@
             <p>Local-first spaced-repetition app for interview questions and theory notes, with revision intervals, overdue tracking and JSON import/export.</p>
             <small>React · TypeScript · Vite · Tauri 2 · Rust</small>
           </a>
+          <a class="project cat-desktop" data-tags="featured desktop" data-rank="6" href="https://github.com/Anxhul10/Geany-stopwatch-plugin" target="_blank" rel="noopener">
+            <span class="cat">Desktop · Native Plugin</span>
+            <h3>Geany Stopwatch Plugin</h3>
+            <p>Native C plugin for the Geany editor that adds a stopwatch to the Tools menu, with a GTK interface driven by GLib timeout callbacks and a Bash install script that builds the shared library.</p>
+            <small>C · GTK · GLib · Geany Plugin API · Bash</small>
+          </a>
 
           <!-- AI & Security -->
-          <a class="project cat-ai" data-tags="featured ai web" href="https://github.com/Anxhul10/SilentReport" target="_blank" rel="noopener">
+          <a class="project cat-ai" data-tags="ai web" href="https://github.com/Anxhul10/SilentReport" target="_blank" rel="noopener">
             <span class="cat">Security · Hackathon</span>
             <h3>SilentReport <em>Prototype phase</em></h3>
             <p>Encrypted whistleblower reporting for healthcare. Hackathon project selected for the prototype phase.</p>
             <small>Next.js · Node.js · Supabase · PostgreSQL · CyborgDB · Ollama</small>
           </a>
-          <a class="project cat-ai" data-tags="featured ai web" href="https://github.com/Anxhul10/AuditGraph" target="_blank" rel="noopener">
+          <a class="project cat-ai" data-tags="ai web" href="https://github.com/Anxhul10/AuditGraph" target="_blank" rel="noopener">
             <span class="cat">AI · Finance</span>
             <h3>AuditGraph <em>In development</em></h3>
             <p>AI-assisted financial audit platform that flags suspicious transaction patterns and vendor relationships with evidence-linked findings.</p>
@@ -298,7 +316,7 @@
   </footer>
 
   <script src="js/particles.js?v=2"></script>
-  <script src="js/projects.js?v=2"></script>
+  <script src="js/projects.js?v=3"></script>
   <script src="js/theme.js?v=2"></script>
   <script src="js/views.js?v=2"></script>
   <!-- GoatCounter: privacy-friendly analytics (skips localhost automatically) -->

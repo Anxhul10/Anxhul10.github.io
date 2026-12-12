@@ -22,6 +22,8 @@
     cards.forEach((card) => {
       const show = matches(card, f);
       card.hidden = !show;
+      // Featured view follows the hand-picked order in data-rank; other views keep page order.
+      card.style.order = f === "featured" && card.dataset.rank ? card.dataset.rank : "";
       if (show && animate) {
         card.classList.remove("pop");
         void card.offsetWidth; // restart animation
