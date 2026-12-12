@@ -665,16 +665,19 @@ code {
   text-align: center;
 }
 
+/* view counter, shown in the hero under the social icons */
 .views {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1rem;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--border);
+  margin-top: 1.5rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
-  font-size: 0.9rem;
-  color: var(--muted);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  font-size: 0.92rem;
+  color: #cbd5e1;
 }
 
 .views[hidden] {
@@ -687,21 +690,8 @@ code {
   color: var(--accent);
 }
 
-.views-link {
-  margin-left: 0.35rem;
-  padding-left: 0.6rem;
-  border-left: 1px solid var(--border);
-  color: var(--c1);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.views-link:hover {
-  text-decoration: underline;
-}
-
 .views strong {
-  color: var(--text);
+  color: #fff;
   font-weight: 700;
 }
 
