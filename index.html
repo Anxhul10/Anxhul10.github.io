@@ -80,11 +80,11 @@
           </div>
           <div class="skill-group">
             <h3>Frontend</h3>
-            <ul class="tags"><li>React</li><li>Next.js</li><li>HTML/CSS</li><li>React Flow</li><li>Zustand</li><li>Monaco Editor</li></ul>
+            <ul class="tags"><li>React</li><li>Next.js</li><li>HTML/CSS</li><li>Monaco Editor</li></ul>
           </div>
           <div class="skill-group">
             <h3>Backend</h3>
-            <ul class="tags"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>Hono</li><li>REST APIs</li><li>Socket.IO</li></ul>
+            <ul class="tags"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>REST APIs</li><li>Socket.IO</li></ul>
           </div>
           <div class="skill-group">
             <h3>Android</h3>
@@ -116,8 +116,7 @@
               Storybook 9 and Docker-based Chrome. Added a root-level <code>yarn fuselageSnap</code> workflow
               and dependency-aware selection of affected stories, which cut a full visual test run from
               about 50 minutes to about 10.
-              <a href="https://summerofcode.withgoogle.com/archive/2025/projects/JEmSNq7X" target="_blank" rel="noopener">GSoC archive ↗</a>
-              · <a href="https://github.com/search?q=is%3Apr+author%3AAnxhul10+archived%3Afalse+org%3ARocketChat+is%3Amerged+sort%3Aupdated-desc&amp;type=pullrequests" target="_blank" rel="noopener">Merged PRs ↗</a>
+              <a href="https://summerofcode.withgoogle.com/archive/2025/organizations/rocketchat" target="_blank" rel="noopener">GSoC archive ↗</a>
             </p>
           </li>
           <li class="color-2">
@@ -289,6 +288,11 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
+    <p class="views" id="views" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <strong id="view-count"></strong> portfolio views
+      <a class="views-link" href="https://anxhul10.goatcounter.com" target="_blank" rel="noopener">See stats ↗</a>
+    </p>
     <a class="to-top" href="#" aria-label="Back to top">↑ Back to top</a>
     <p class="copy">© <span id="year"></span> Anshul Ekka</p>
   </footer>
@@ -296,6 +300,9 @@
   <script src="js/particles.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/views.js"></script>
+  <!-- GoatCounter: privacy-friendly analytics (skips localhost automatically) -->
+  <script data-goatcounter="https://anxhul10.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

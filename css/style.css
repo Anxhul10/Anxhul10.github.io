@@ -665,7 +665,48 @@ code {
   text-align: center;
 }
 
+.views {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.views[hidden] {
+  display: none;
+}
+
+.views svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.views-link {
+  margin-left: 0.35rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--border);
+  color: var(--c1);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.views-link:hover {
+  text-decoration: underline;
+}
+
+.views strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
 .to-top {
+  display: block;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--muted);
