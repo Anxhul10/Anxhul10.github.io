@@ -163,6 +163,61 @@ code {
   color: #cbd5e1;
 }
 
+/* ---------- Hero effects (js/hero-fx.js) ---------- */
+/* cursor spotlight */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero.lit::before {
+  opacity: 1;
+}
+
+.hero-content,
+.avatar {
+  will-change: transform;
+}
+
+/* typed eyebrow caret */
+.eyebrow .caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+/* decoding name: letters are locked-width boxes */
+.title {
+  pointer-events: auto;
+  cursor: default;
+}
+
+.title .ch {
+  display: inline-block;
+  text-align: center;
+  white-space: pre;
+}
+
+.title .ch.hot {
+  color: var(--accent);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-weight: 600;
+}
+
 /* ---------- Social icons ---------- */
 .socials {
   display: flex;
@@ -714,6 +769,7 @@ code {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .eyebrow .caret { animation: none; }
   html { scroll-behavior: auto; }
   .scroll-hint span { animation: none; }
 }
