@@ -1013,8 +1013,247 @@ code {
   }
 }
 
+/* ================= Star Catcher mini-game (js/particles.js) ================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.game {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.game button,
+.game a {
+  pointer-events: auto;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* the game needs the canvas loop: hidden when motion is reduced */
+.game-play {
+  display: none;
+}
+
+.fx .game-play:not([hidden]) {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem 0.5rem 0.6rem;
+  border: 1px solid rgba(253, 224, 71, 0.45);
+  border-radius: 999px;
+  background: rgba(3, 6, 13, 0.6);
+  backdrop-filter: blur(6px);
+  color: #fde68a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: calc(1 - var(--lift, 0) * 3);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-play:hover,
+.game-play:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(253, 224, 71, 0.12);
+  box-shadow: 0 0 24px rgba(253, 224, 71, 0.25);
+  outline: none;
+}
+
+.game-play-icon {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fde68a;
+  color: #03060d;
+  font-size: 0.65rem;
+  animation: game-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes game-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(253, 224, 71, 0); }
+}
+
+/* while playing: the copy steps back so the sky is the board */
+.hero.playing .hero-content {
+  opacity: 0.18;
+  transition: opacity 0.4s ease;
+}
+
+.hero.playing .hero-content a {
+  pointer-events: none;
+}
+
+.hero.playing {
+  cursor: crosshair;
+}
+
+.game-hud:not([hidden]) {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.45rem 0.6rem 0.45rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  background: rgba(3, 6, 13, 0.7);
+  backdrop-filter: blur(6px);
+  color: #e2e8f0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.game-score b {
+  color: #fde68a;
+  font-size: 1.05rem;
+}
+
+.game-combo {
+  color: #94a3b8;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.game-combo.hot {
+  color: #7dd3fc;
+  transform: scale(1.15);
+}
+
+.game-time {
+  width: 90px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.game-time i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #fde68a, #38bdf8);
+  transform-origin: left;
+}
+
+.game-quit {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.game-quit:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.game-end:not([hidden]) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, calc(100% - 2rem));
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid rgba(253, 224, 71, 0.35);
+  border-radius: 16px;
+  background: rgba(3, 6, 13, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(253, 224, 71, 0.12);
+  color: #e2e8f0;
+  text-align: center;
+  pointer-events: auto;
+  animation: game-pop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes game-pop {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+}
+
+.game-end-kicker {
+  color: #fde68a;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.game-end-score {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.game-end-best {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.game-end-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.game-again,
+.game-projects {
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.game-again {
+  border: 0;
+  background: #fde68a;
+  color: #03060d;
+}
+
+.game-projects {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #e2e8f0;
+}
+
+.game-again:hover,
+.game-projects:hover {
+  filter: brightness(1.1);
+}
+
+@media (max-width: 640px) {
+  .fx .game-play:not([hidden]) {
+    left: 50%;
+    bottom: 4.6rem;
+    transform: translateX(-50%);
+  }
+  .game-play:hover,
+  .game-play:focus-visible {
+    transform: translateX(-50%);
+  }
+  .game-time {
+    width: 60px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .game-play-icon { animation: none; }
   .eyebrow .caret { animation: none; }
   .hero, .hero-content { transform: none; opacity: 1; border-radius: 0; }
   .scroll-hint span { animation: none; }
