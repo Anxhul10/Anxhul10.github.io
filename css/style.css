@@ -103,9 +103,13 @@ code {
   padding: 5rem 0 6rem;
   overflow: hidden;
   color: #fff;
-  background: radial-gradient(ellipse at 30% 20%, #1e3a8a 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 90%, #0e7490 0%, transparent 55%),
-    linear-gradient(160deg, #0f172a 0%, var(--navy) 100%);
+  background: radial-gradient(ellipse 70% 55% at 50% 22%, #0c2a44 0%, transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 110%, #071a2c 0%, transparent 70%),
+    #03060d;
+  /* "sheet lift" as the hero scrolls away */
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--lift, 0) * 0.05));
+  border-radius: 0 0 calc(var(--lift, 0) * 44px) calc(var(--lift, 0) * 44px);
 }
 
 #particles {
@@ -123,6 +127,18 @@ code {
   padding: 0 1.5rem;
   text-align: center;
   pointer-events: none; /* let the mouse reach the canvas */
+  transform: translateY(calc(var(--lift, 0) * -70px));
+  opacity: calc(1 - var(--lift, 0) * 1.4);
+}
+
+/* soft dark scrim behind the copy so the galaxy never fights the text */
+.hero-content::before {
+  content: "";
+  position: absolute;
+  inset: 30% -20% -12%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, rgba(3, 6, 13, 0.72), transparent 70%);
 }
 
 .hero-content a {
@@ -134,7 +150,8 @@ code {
   height: 140px;
   border-radius: 50%;
   border: 4px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 6px rgba(125, 211, 252, 0.08), 0 0 48px rgba(125, 211, 252, 0.35);
+  transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   margin-bottom: 1.25rem;
   object-fit: cover;
 }
@@ -216,6 +233,7 @@ code {
 
 /* scroll hint */
 .scroll-hint {
+  opacity: calc(1 - var(--lift, 0) * 3);
   position: absolute;
   bottom: 1.75rem;
   left: 50%;
@@ -372,6 +390,17 @@ code {
   background: var(--border);
 }
 
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 2px;
+  height: calc((100% - 12px) * var(--tl, 0));
+  background: linear-gradient(var(--accent), var(--c3));
+  box-shadow: 0 0 10px var(--accent);
+}
+
 .timeline li {
   position: relative;
   background: var(--surface);
@@ -391,6 +420,13 @@ code {
   border-radius: 50%;
   background: var(--c);
   box-shadow: 0 0 0 4px var(--bg);
+  z-index: 1;
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.timeline li.lit::before {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 16px var(--c);
 }
 
 /* org logo badge inside the card */
@@ -457,6 +493,8 @@ code {
 }
 
 .project {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -472,7 +510,72 @@ code {
 
 .project:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
+  box-shadow: var(--shadow-hover), 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent);
+}
+
+.project:focus-within {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+
+/* cursor spotlight (position set in fx.js) */
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--px, 50%) var(--py, 0%), color-mix(in srgb, var(--c) 16%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project:hover::before {
+  opacity: 1;
+}
+
+.project-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-link:focus-visible {
+  outline: none;
+}
+
+/* the whole card opens the repository */
+.project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.project-links a {
+  padding: 0.22rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.project-links a:hover,
+.project-links a:focus-visible {
+  color: var(--c);
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  outline: none;
 }
 
 .project h3 {
@@ -713,7 +816,206 @@ code {
   color: var(--muted);
 }
 
+
+/* ================= Motion & effects (js/fx.js, js/contrib.js) ================= */
+
+/* hero: typed greeting caret */
+.eyebrow .caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+/* decoding text */
+.title {
+  pointer-events: auto;
+  cursor: default;
+}
+
+.title.pre {
+  opacity: 0;
+}
+
+.ch {
+  white-space: pre;
+}
+
+.title .ch {
+  display: inline-block;
+  text-align: center;
+}
+
+.ch.hot {
+  color: var(--accent);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.ch.wait {
+  opacity: 0;
+}
+
+/* scroll reveals: whole blocks rise in once */
+.fx .reveal:not(.in) {
+  opacity: 0;
+}
+
+.fx .reveal.in {
+  animation: fx-rise 0.9s cubic-bezier(0.16, 0.84, 0.3, 1) var(--d, 0ms) backwards;
+}
+
+@keyframes fx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+}
+
+/* merged-contribution matrix */
+.contrib {
+  margin: 0 0 2.25rem;
+  padding: 1.25rem 1.4rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.contrib-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contrib-total strong {
+  margin-right: 0.35rem;
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+
+.contrib-key i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: -1px;
+}
+
+.contrib-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 2rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 0;
+}
+
+.contrib-org {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.contrib-org small {
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.contrib-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cell {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--c);
+  opacity: 0.85;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cell:hover,
+.cell:focus-visible {
+  opacity: 1;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 14px var(--c);
+  outline: none;
+}
+
+.contrib-n {
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+.contrib-readout {
+  min-height: 1.6em;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-strong);
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8rem;
+}
+
+.contrib-readout.on {
+  color: var(--text);
+}
+
+/* cells drop into place, one by one, when the block appears (Parsewave-style pour) */
+.fx .contrib.reveal.in .cell {
+  animation: cell-drop 0.6s cubic-bezier(0.3, 1.35, 0.5, 1) calc(var(--i) * 45ms + 250ms) backwards;
+}
+
+@keyframes cell-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.5);
+  }
+}
+
+@media (max-width: 640px) {
+  .contrib-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+  }
+  .contrib-cells {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .cell {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .eyebrow .caret { animation: none; }
+  .hero, .hero-content { transform: none; opacity: 1; border-radius: 0; }
   .scroll-hint span { animation: none; }
 }

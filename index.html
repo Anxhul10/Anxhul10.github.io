@@ -16,9 +16,11 @@
         var t = localStorage.getItem("theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch (e) {}
+      // motion effects (scroll reveals, decoding text) only when the visitor allows motion
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
 <body>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
@@ -111,6 +113,7 @@
     <section id="experience" class="section">
       <div class="container">
         <h2 class="section-title">Experience &amp; Open Source</h2>
+        <div class="contrib" id="contrib" aria-label="Merged open-source contributions"></div>
         <ol class="timeline">
           <li class="color-1">
             <span class="logo" style="--brand:#F9AB00"><i class="ico ico-gsoc"></i></span>
@@ -177,111 +180,127 @@
 
         <div class="projects">
           <!-- Android -->
-          <a class="project cat-android" data-tags="featured android" data-rank="4" href="https://github.com/Anxhul10/contest-notifier-apk" target="_blank" rel="noopener">
+          <article class="project cat-android" data-tags="featured android" data-rank="4">
             <span class="cat">Android</span>
-            <h3>Contest Notifier</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/contest-notifier-apk" target="_blank" rel="noopener">Contest Notifier</a></h3>
             <p>Android app that collects Codeforces, CodeChef and LeetCode contests, with caching, countdowns and scheduled notifications.</p>
             <small>Kotlin · Jetpack Compose · Room · AlarmManager · Node.js · Express</small>
-          </a>
-          <a class="project cat-android" data-tags="featured android web" data-rank="5" href="https://github.com/Anxhul10/calidraw-apk" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/contest-notifier-apk" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
+          <article class="project cat-android" data-tags="featured android web" data-rank="5">
             <span class="cat">Android</span>
-            <h3>Calidraw Android</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/calidraw-apk" target="_blank" rel="noopener">Calidraw Android</a></h3>
             <p>Unofficial Android app around the Excalidraw editor: native layer, bundled WebView editor and a collaboration server.</p>
             <small>Kotlin · WebView · JS Bridge · React · Socket.IO</small>
-          </a>
+            <div class="project-links"><a href="https://github.com/Anxhul10/calidraw-apk" target="_blank" rel="noopener">Code ↗</a><a href="https://github.com/Anxhul10/calidraw-room" target="_blank" rel="noopener">Server repo ↗</a></div>
+          </article>
 
           <!-- Developer tools -->
-          <a class="project cat-devtools" data-tags="featured devtools" data-rank="1" href="https://github.com/Anxhul10/OdinSnap" target="_blank" rel="noopener">
+          <article class="project cat-devtools" data-tags="featured devtools" data-rank="1">
             <span class="cat">Developer Tool</span>
-            <h3>OdinSnap <em>1,000+ downloads</em></h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/OdinSnap" target="_blank" rel="noopener">OdinSnap</a> <em>1,000+ downloads</em></h3>
             <p>Visual regression utility that reads Git changes to find affected components and runs only their Storybook tests through Loki.</p>
             <small>Node.js · Storybook · Loki · Docker · Git</small>
-          </a>
-          <a class="project cat-devtools" data-tags="featured devtools" data-rank="2" href="https://github.com/Anxhul10/dag-rs" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/OdinSnap" target="_blank" rel="noopener">Code ↗</a><a href="https://www.npmjs.com/package/odinsnap" target="_blank" rel="noopener">npm ↗</a></div>
+          </article>
+          <article class="project cat-devtools" data-tags="featured devtools" data-rank="2">
             <span class="cat">Developer Tool</span>
-            <h3>dag-rs <em>1,500+ downloads</em></h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/dag-rs" target="_blank" rel="noopener">dag-rs</a> <em>1,500+ downloads</em></h3>
             <p>npm CLI that builds a dependency graph of workspace packages to find what a change affects in a monorepo.</p>
             <small>JavaScript · Node.js · npm</small>
-          </a>
-          <a class="project cat-devtools" data-tags="featured devtools web" data-rank="3" href="https://github.com/Anxhul10/gsoc-leaderboard" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/dag-rs" target="_blank" rel="noopener">Code ↗</a><a href="https://www.npmjs.com/package/dag-rs" target="_blank" rel="noopener">npm ↗</a></div>
+          </article>
+          <article class="project cat-devtools" data-tags="featured devtools web" data-rank="3">
             <span class="cat">Developer Tool · Open-Source Analytics</span>
-            <h3>GSoC Leaderboard <em>Live</em></h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/gsoc-leaderboard" target="_blank" rel="noopener">GSoC Leaderboard</a> <em>Live</em></h3>
             <p>Helps GSoC applicants compare organizations by PR, merged-PR and issue activity, with contributor rankings. A Node.js pipeline pulls data from the GitHub and GitLab (VideoLAN) APIs with pagination, rate-limit handling and backoff; GitHub Actions builds and deploys the static site.</p>
             <small>TypeScript · Next.js · Node.js · GitHub &amp; GitLab APIs · GitHub Actions</small>
-          </a>
-          <a class="project cat-devtools" data-tags="devtools web" href="https://github.com/Anxhul10/github-root-commit" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/gsoc-leaderboard" target="_blank" rel="noopener">Code ↗</a><a href="https://anxhul10.github.io/gsoc-leaderboard/" target="_blank" rel="noopener">Live site ↗</a></div>
+          </article>
+          <article class="project cat-devtools" data-tags="devtools web">
             <span class="cat">Browser Extension</span>
-            <h3>GitHub Root Commit</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/github-root-commit" target="_blank" rel="noopener">GitHub Root Commit</a></h3>
             <p>Firefox extension that jumps straight to the first commit of any GitHub repository.</p>
             <small>JavaScript · WebExtensions · HTML · CSS</small>
-          </a>
-          <a class="project cat-devtools" data-tags="devtools web" href="https://github.com/Anxhul10/automod-visualiz" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/github-root-commit" target="_blank" rel="noopener">Code ↗</a><a href="https://addons.mozilla.org/en-US/firefox/addon/github-root-commit/" target="_blank" rel="noopener">Firefox Add-on ↗</a></div>
+          </article>
+          <article class="project cat-devtools" data-tags="devtools web">
             <span class="cat">Developer Tool</span>
-            <h3>AutoMod Visualiz</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/automod-visualiz" target="_blank" rel="noopener">AutoMod Visualiz</a></h3>
             <p>Visualizes, debugs and simulates Reddit AutoModerator YAML rules as interactive graphs.</p>
             <small>TypeScript · React · React Flow · Devvit · Hono · Zustand · Monaco</small>
-          </a>
-          <a class="project cat-devtools" data-tags="devtools" href="https://github.com/Anxhul10/Github-User-Activity-CLI" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/automod-visualiz" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
+          <article class="project cat-devtools" data-tags="devtools">
             <span class="cat">CLI Tool</span>
-            <h3>GitHub User Activity CLI</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/Github-User-Activity-CLI" target="_blank" rel="noopener">GitHub User Activity CLI</a></h3>
             <p>Go command-line app that fetches a user's recent public GitHub activity and prints readable summaries of pushes, new repos, pull requests, stars and forks.</p>
             <small>Go · Cobra · GitHub REST API</small>
-          </a>
+            <div class="project-links"><a href="https://github.com/Anxhul10/Github-User-Activity-CLI" target="_blank" rel="noopener">Code ↗</a><a href="https://pkg.go.dev/github.com/Anxhul10/github-user-activity-cli" target="_blank" rel="noopener">pkg.go.dev ↗</a></div>
+          </article>
 
-          <a class="project cat-devtools" data-tags="devtools" href="https://github.com/Anxhul10/hiero-workflow-orchestrator" target="_blank" rel="noopener">
+          <article class="project cat-devtools" data-tags="devtools">
             <span class="cat">Developer Tool · GitHub App</span>
-            <h3>Hiero Workflow Orchestrator</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/hiero-workflow-orchestrator" target="_blank" rel="noopener">Hiero Workflow Orchestrator</a></h3>
             <p>Configurable GitHub App that coordinates maintainer workflows across Hiero repositories, with signed-commit checks and manually triggered workflows. Built on a fork of the upstream Hiero codebase.</p>
             <small>GitHub Apps · GitHub Actions</small>
-          </a>
-          <a class="project cat-devtools" data-tags="devtools web" href="https://github.com/Anxhul10/urunc.github.io" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/hiero-workflow-orchestrator" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
+          <article class="project cat-devtools" data-tags="devtools web">
             <span class="cat">Developer Tool · CI Dashboard</span>
-            <h3>urunc CI Dashboard</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/urunc.github.io" target="_blank" rel="noopener">urunc CI Dashboard</a></h3>
             <p>Proof-of-concept CI dashboard for the urunc organization, adapted from an existing dashboard foundation.</p>
             <small>GitHub Actions · Web</small>
-          </a>
+            <div class="project-links"><a href="https://github.com/Anxhul10/urunc.github.io" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
 
           <!-- Desktop -->
-          <a class="project cat-desktop" data-tags="desktop" href="https://github.com/Anxhul10/Revision-tracker" target="_blank" rel="noopener">
+          <article class="project cat-desktop" data-tags="desktop">
             <span class="cat">Desktop</span>
-            <h3>Revision Tracker</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/Revision-tracker" target="_blank" rel="noopener">Revision Tracker</a></h3>
             <p>Local-first spaced-repetition app for interview questions and theory notes, with revision intervals, overdue tracking and JSON import/export.</p>
             <small>React · TypeScript · Vite · Tauri 2 · Rust</small>
-          </a>
-          <a class="project cat-desktop" data-tags="featured desktop" data-rank="6" href="https://github.com/Anxhul10/Geany-stopwatch-plugin" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/Revision-tracker" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
+          <article class="project cat-desktop" data-tags="featured desktop" data-rank="6">
             <span class="cat">Desktop · Native Plugin</span>
-            <h3>Geany Stopwatch Plugin</h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/Geany-stopwatch-plugin" target="_blank" rel="noopener">Geany Stopwatch Plugin</a></h3>
             <p>Native C plugin for the Geany editor that adds a stopwatch to the Tools menu, with a GTK interface driven by GLib timeout callbacks and a Bash install script that builds the shared library.</p>
             <small>C · GTK · GLib · Geany Plugin API · Bash</small>
-          </a>
+            <div class="project-links"><a href="https://github.com/Anxhul10/Geany-stopwatch-plugin" target="_blank" rel="noopener">Code ↗</a><a href="https://youtu.be/UpRDY8HSOmg" target="_blank" rel="noopener">Demo video ↗</a></div>
+          </article>
 
           <!-- AI & Security -->
-          <a class="project cat-ai" data-tags="ai web" href="https://github.com/Anxhul10/SilentReport" target="_blank" rel="noopener">
+          <article class="project cat-ai" data-tags="ai web">
             <span class="cat">Security · Hackathon</span>
-            <h3>SilentReport <em>Prototype phase</em></h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/SilentReport" target="_blank" rel="noopener">SilentReport</a> <em>Prototype phase</em></h3>
             <p>Encrypted whistleblower reporting for healthcare. Hackathon project selected for the prototype phase.</p>
             <small>Next.js · Node.js · Supabase · PostgreSQL · CyborgDB · Ollama</small>
-          </a>
-          <a class="project cat-ai" data-tags="ai web" href="https://github.com/Anxhul10/AuditGraph" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/SilentReport" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
+          <article class="project cat-ai" data-tags="ai web">
             <span class="cat">AI · Finance</span>
-            <h3>AuditGraph <em>In development</em></h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/AuditGraph" target="_blank" rel="noopener">AuditGraph</a> <em>In development</em></h3>
             <p>AI-assisted financial audit platform that flags suspicious transaction patterns and vendor relationships with evidence-linked findings.</p>
             <small>Python · FastAPI · DuckDB · pandas · React · TypeScript</small>
-          </a>
+            <div class="project-links"><a href="https://github.com/Anxhul10/AuditGraph" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
 
           <!-- Linux -->
-          <a class="project cat-linux" data-tags="linux" href="https://github.com/Anxhul10/onePiece-plymouth" target="_blank" rel="noopener">
+          <article class="project cat-linux" data-tags="linux">
             <span class="cat">Linux</span>
-            <h3>One Piece Plymouth <em>2,000+ downloads</em></h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/onePiece-plymouth" target="_blank" rel="noopener">One Piece Plymouth</a> <em>2,000+ downloads</em></h3>
             <p>Custom Linux boot splash theme inspired by One Piece, with Plymouth configuration and installation support.</p>
             <small>Bash · Plymouth · Initramfs</small>
-          </a>
-          <a class="project cat-linux" data-tags="linux" href="https://github.com/Anxhul10/huntShowdown-plymouth" target="_blank" rel="noopener">
+            <div class="project-links"><a href="https://github.com/Anxhul10/onePiece-plymouth" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
+          <article class="project cat-linux" data-tags="linux">
             <span class="cat">Linux</span>
-            <h3>Hunt Showdown Plymouth <em>1,000+ downloads</em></h3>
+            <h3><a class="project-link" href="https://github.com/Anxhul10/huntShowdown-plymouth" target="_blank" rel="noopener">Hunt Showdown Plymouth</a> <em>1,000+ downloads</em></h3>
             <p>Custom Linux boot splash theme inspired by Hunt: Showdown, with installation support.</p>
             <small>Bash · Plymouth · Initramfs</small>
-          </a>
+            <div class="project-links"><a href="https://github.com/Anxhul10/huntShowdown-plymouth" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
 
         </div>
       </div>
@@ -315,7 +334,9 @@
     <p class="copy">© <span id="year"></span> Anshul Ekka</p>
   </footer>
 
-  <script src="js/particles.js?v=2"></script>
+  <script src="js/particles.js?v=6"></script>
+  <script src="js/contrib.js?v=1"></script>
+  <script src="js/fx.js?v=1"></script>
   <script src="js/projects.js?v=3"></script>
   <script src="js/theme.js?v=2"></script>
   <script src="js/views.js?v=2"></script>
