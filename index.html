@@ -18,7 +18,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
 </head>
 <body>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
@@ -56,7 +56,11 @@
       </p>
     </div>
 
-    <p class="asteroid-count" id="asteroid-count" aria-hidden="true" hidden>Asteroids destroyed: <span>0</span></p>
+    <div class="aquarium-ui" id="aquarium-ui" hidden>
+      <span class="fed">Fish fed: <strong id="fish-fed">0</strong></span>
+      <span class="hint" id="aquarium-hint">click open water to feed the fish</span>
+      <button type="button" id="aquarium-toggle" aria-pressed="true">Hide fish</button>
+    </div>
 
     <a class="scroll-hint" href="#about" aria-label="Scroll to About"><span></span></a>
   </header>
@@ -319,7 +323,9 @@
     <p class="copy">© <span id="year"></span> Anshul Ekka</p>
   </footer>
 
-  <script src="js/particles.js?v=4"></script>
+  <script src="js/particles.js?v=5"></script>
+  <script src="js/fish-art.js?v=1"></script>
+  <script src="js/aquarium.js?v=2"></script>
   <script src="js/hero-fx.js?v=1"></script>
   <script src="js/projects.js?v=3"></script>
   <script src="js/theme.js?v=2"></script>

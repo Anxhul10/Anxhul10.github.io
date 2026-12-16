@@ -299,46 +299,74 @@ code {
   100% { opacity: 0; transform: translateY(14px); }
 }
 
-/* ---------- Asteroids (js/particles.js) ---------- */
-.hero.on-asteroid {
-  cursor: pointer;
-}
-
-.asteroid-count {
+/* ---------- Aquarium (js/aquarium.js) ---------- */
+.aquarium-ui {
   position: absolute;
   left: 1.5rem;
-  bottom: 1.6rem;
+  bottom: 1.5rem;
   z-index: 1;
-  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: #94a3b8;
-  opacity: 0.45;
-  pointer-events: none;
-  user-select: none;
-  transition: opacity 0.6s ease;
 }
 
-.asteroid-count.scored {
-  opacity: 0.75;
+.aquarium-ui[hidden] {
+  display: none;
 }
 
-.asteroid-count span {
+.aquarium-ui .fed strong {
   color: #e2e8f0;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.asteroid-count[hidden] {
-  display: none;
+.aquarium-ui .hint {
+  opacity: 0.7;
+  transition: opacity 1.2s ease;
+}
+
+.aquarium-ui .hint::before {
+  content: "· ";
+}
+
+/* the hint has done its job once someone feeds a fish */
+.aquarium-ui.fed .hint,
+.aquarium-ui.off .hint,
+.aquarium-ui.off .fed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aquarium-ui button {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.35);
+  color: #cbd5e1;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.aquarium-ui button:hover,
+.aquarium-ui button:focus-visible {
+  border-color: var(--accent);
+  color: #fff;
 }
 
 /* phones: the scroll hint owns the bottom edge, so sit opposite the theme toggle */
 @media (max-width: 640px) {
-  .asteroid-count {
-    left: 1.25rem;
-    top: 1.6rem;
+  .aquarium-ui {
+    left: 1.1rem;
+    top: 1.5rem;
     bottom: auto;
+    max-width: calc(100% - 6rem);
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
   }
 }
 
