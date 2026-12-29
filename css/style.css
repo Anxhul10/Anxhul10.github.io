@@ -263,11 +263,9 @@ code {
 .ico-youtube { --icon: url("../img/icons/youtube.svg"); }
 .ico-codeforces { --icon: url("../img/icons/codeforces.svg"); }
 .ico-leetcode { --icon: url("../img/icons/leetcode.svg"); }
-.ico-codechef { --icon: url("../img/icons/codechef.svg"); }
 .ico-mail { --icon: url("../img/icons/gmail.svg"); }
 .ico-gsoc { --icon: url("../img/icons/googlesummerofcode.svg"); }
 .ico-kubernetes { --icon: url("../img/icons/kubernetes.svg"); }
-.ico-vlc { --icon: url("../img/icons/vlcmediaplayer.svg"); }
 
 /* scroll hint */
 .scroll-hint {
